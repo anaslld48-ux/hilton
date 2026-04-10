@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilton Car | Privacy Policy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0f0f0f;
+  --secondary:#c9a24d;
+  --bg:#fafafa;
+  --card:#fff;
+  --text:#222;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);}
+
+/* NAVBAR simple */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:var(--card);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  box-shadow:0 3px 10px rgba(0,0,0,.1);
+  z-index:1000;
+}
+nav h1{color:var(--primary);}
+nav a{text-decoration:none;color:var(--primary);font-weight:500;}
+nav a:hover{color:var(--secondary);transition:.3s;}
+
+/* HERO */
+.hero{
+  height:50vh;
+  background:url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023") center/cover no-repeat fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  text-align:center;
+  color:#fff;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:rgba(0,0,0,.5);
+}
+.hero-content{
+  position:relative;
+  max-width:700px;
+  animation:fadeIn 1.2s ease;
+}
+.hero-content h2{font-size:48px;color:var(--secondary);}
+.hero-content p{font-size:18px;margin-top:10px;line-height:1.6;}
+
+/* CONTENT */
+section{padding:100px 60px;}
+section h3{font-size:32px;margin-bottom:30px;color:var(--primary);}
+section p{font-size:16px;line-height:1.8;max-width:800px;margin:auto;margin-bottom:20px;}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 20px;background:var(--primary);color:#fff;}
+footer a{color:var(--secondary);margin:0 10px;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-content{opacity:0;transform:translateY(40px);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<h1>Hilton Car</h1>
+<a href="index.html">Retour au site</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h2>Privacy Policy</h2>
+<p>Votre vie privée est importante pour Hilton Car. Nous nous engageons à protéger vos informations personnelles et à vous informer sur la manière dont nous les utilisons.</p>
+</div>
+</section>
+
+<!-- CONTENT -->
+<section>
+<h3>Collecte d’informations</h3>
+<p>Nous collectons uniquement les informations nécessaires lorsque vous utilisez nos services, telles que votre nom, votre email, votre numéro de téléphone et vos informations de réservation.</p>
+
+<h3>Utilisation des données</h3>
+<p>Vos informations sont utilisées pour traiter vos réservations, améliorer nos services et vous contacter en cas de besoin. Nous ne partageons vos données avec aucun tiers non autorisé.</p>
+
+<h3>Sécurité</h3>
+<p>Nous appliquons des mesures de sécurité modernes pour protéger vos informations personnelles contre toute utilisation non autorisée, perte ou divulgation.</p>
+
+<h3>Cookies</h3>
+<p>Nous utilisons des cookies pour améliorer votre expérience sur notre site et pour suivre les performances de certaines sections. Vous pouvez gérer vos préférences via votre navigateur.</p>
+
+<h3>Vos droits</h3>
+<p>Vous avez le droit de demander l’accès, la correction ou la suppression de vos informations personnelles. Contactez-nous à <a href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a> pour exercer vos droits.</p>
+
+<h3>Modifications de la politique</h3>
+<p>Hilton Car peut mettre à jour cette politique de confidentialité de temps en temps. Les changements seront publiés sur cette page avec la date de mise à jour.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Hilton Car – Rabat</p>
+<a href="index.html">Retour au site</a>
+</footer>
+
+<script>
+// Animation Hero
+window.addEventListener('load',()=>{
+  document.querySelector('.hero-content').style.opacity=1;
+  document.querySelector('.hero-content').style.transform='translateY(0)';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilton Car | Location de voitures à Rabat</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0f0f0f;
+  --secondary:#c9a24d;
+  --bg:#fafafa;
+  --card:#fff;
+  --text:#222;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:var(--card);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 60px;
+  box-shadow:0 3px 10px rgba(0,0,0,.1);
+  z-index:1000;
+}
+nav h1{color:var(--primary);}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav a{text-decoration:none;color:var(--primary);font-weight:500;}
+nav a:hover{color:var(--secondary);transition:.3s;}
+
+/* HERO avec parallax */
+.hero{
+  height:90vh;
+  background:url("https://images.unsplash.com/photo-1563720223185-11003d516935") center/cover no-repeat fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  text-align:center;
+  color:#fff;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:rgba(0,0,0,.5);
+}
+.hero-content{
+  position:relative;
+  max-width:600px;
+  animation:fadeIn 1.2s ease;
+}
+.hero h2{font-size:50px;margin-bottom:15px;}
+.hero span{color:var(--secondary);}
+.hero p{font-size:18px;margin-bottom:20px;}
+.hero .btn{
+  padding:14px 28px;
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+.hero .btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.2);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION TITLES */
+section{padding:100px 60px;position:relative;z-index:1;}
+section h3{font-size:32px;margin-bottom:40px;color:var(--primary);text-align:center;}
+
+/* ABOUT */
+#about{
+  background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70") center/cover no-repeat fixed;
+  color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+#about p{max-width:700px;margin:auto;font-size:16px;line-height:1.6;text-align:center;}
+
+/* SERVICES */
+#services{background:var(--bg);}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.service{
+  background:var(--card);
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+  transition:.3s;
+}
+.service:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.1);}
+
+/* FLEET */
+#fleet{background:url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023") center/cover no-repeat fixed;}
+.fleet{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.car{
+  position:relative;
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+  transition:.4s;
+}
+.car img{width:100%;height:220px;object-fit:cover;transition:.4s;}
+.car:hover img{transform:scale(1.1);}
+.car-info{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:15px;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  transform:translateY(100%);
+  transition:.4s;
+}
+.car:hover .car-info{transform:translateY(0);}
+.car-info h4{margin-bottom:5px;}
+.car-info p{font-size:14px;margin-bottom:10px;}
+.car-info button{
+  padding:8px 20px;
+  border:none;
+  border-radius:20px;
+  background:var(--secondary);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.car-info button:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,.2);}
+
+/* RESERVATION */
+#reservation{background:var(--bg);}
+form{max-width:400px;margin:auto;display:grid;gap:15px;}
+input,select{padding:12px;border-radius:8px;border:1px solid #ccc;}
+form button{padding:12px;border:none;border-radius:30px;background:var(--secondary);color:#fff;font-weight:600;cursor:pointer;transition:.3s;}
+form button:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,.1);}
+
+/* MAP */
+#map{background:var(--bg);}
+.map-container{max-width:800px;margin:auto;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1);}
+
+/* CONTACT */
+#contact{background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") center/cover no-repeat fixed;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);}
+#contact p{max-width:600px;margin:auto;font-size:16px;line-height:1.6;text-align:center;}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 20px;background:var(--primary);color:#fff;}
+footer a{color:var(--secondary);margin:0 10px;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+@media(max-width:768px){
+  nav{padding:15px;}
+  section{padding:80px 20px;}
+  .hero h2{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<h1>HILTON CAR</h1>
+<ul>
+<li><a href="#about">Société</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#fleet">Flotte</a></li>
+<li><a href="#reservation">Réservation</a></li>
+<li><a href="#map">Localisation</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h2>Hilton <span>Car</span></h2>
+<p>Location de voitures sans chauffeur à Rabat</p>
+<button class="btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver Maintenant</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h3>Informations Société</h3>
+<p>DUNS : 354155782 | RC : 78755 – Tribunal de Rabat | ICE : 001435734000068 | Forme juridique : SARL | Capital : 7 000 000 DHS | Adresse : Rue Abdelaziz Fechtali, Résidence Bismillah, RDC C2, Agdal – Rabat</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h3>Nos Services</h3>
+<div class="services">
+<div class="service">Location courte et longue durée</div>
+<div class="service">Voitures économiques & premium</div>
+<div class="service">Tourisme & déplacements professionnels</div>
+<div class="service">Service fiable à Rabat & environs</div>
+</div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+<h3>Notre Flotte</h3>
+<div class="fleet">
+<div class="car">
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad54c">
+<div class="car-info">
+<h4>Mercedes Classe E</h4>
+<p>Automatique • Confort</p>
+<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
+</div>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+<div class="car-info">
+<h4>BMW Série 5</h4>
+<p>Business • Élégance</p>
+<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
+</div>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1549924231-f129b911e442">
+<div class="car-info">
+<h4>SUV Premium</h4>
+<p>Famille • Voyage</p>
+<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+<h3>Réservation</h3>
+<form onsubmit="sendForm(event)">
+<input type="text" placeholder="Nom complet" required>
+<input type="tel" placeholder="Téléphone" required>
+<select>
+<option>Mercedes Classe E</option>
+<option>BMW Série 5</option>
+<option>SUV Premium</option>
+</select>
+<input type="date" required>
+<input type="date" required>
+<button type="submit">Envoyer la demande</button>
+</form>
+<p id="confirm" style="text-align:center;color:green;margin-top:15px;"></p>
+</section>
+
+<!-- MAP -->
+<section id="map">
+<h3>Notre Localisation</h3>
+<div class="map-container">
+<iframe src="https://www.google.com/maps?q=Rue%20Abdelaziz%20Fechtali%20Agdal%20Rabat&output=embed" width="100%" height="400" style="border:0;" loading="lazy"></iframe>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h3>Contact</h3>
+<p>Tél : 05 37 29 98 29 | Fax : 05 37 29 98 28 | Email : hiltoncar@yahoo.com | Site : www.hiltoncar.ma</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<a href="privacy.html">Privacy Policy</a>
+<a href="conditions.html">Conditions Générales</a>
+<p>© 2026 Hilton Car – Rabat</p>
+</footer>
+
+<script>
+// Confirmation réservation
+function sendForm(e){
+e.preventDefault();
+document.getElementById("confirm").innerText = "✅ Votre demande de réservation a été envoyée. Notre équipe vous contactera rapidement.";
+}
+
+// Scroll animation simple
+const items = document.querySelectorAll('.car, .service, .hero-content');
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.opacity=1;
+entry.target.style.transform="translateY(0)";
+}
+});
+},{threshold:.2});
+items.forEach(el=>{
+el.style.opacity=0;
+el.style.transform="translateY(40px)";
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
