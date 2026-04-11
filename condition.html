@@ -1,141 +1,518 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hilton Car | Conditions Générales</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HILTON CAR | Conditions Generales</title>
+  <meta name="description" content="Conditions generales de HILTON CAR pour la location de voitures sans chauffeur a Rabat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#09111d;
+      --bg-soft:#101a2a;
+      --panel:rgba(18,30,47,.84);
+      --line:rgba(255,255,255,.1);
+      --text:#f5f0e6;
+      --muted:#c9c0b4;
+      --soft:#8ca0b9;
+      --gold:#dda15d;
+      --gold-soft:#f2c98f;
+      --teal:#6fcfc1;
+      --shadow:0 26px 70px rgba(0,0,0,.36);
+      --container:min(1120px, calc(100% - 32px));
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
 
-<style>
-:root{
-  --primary:#0f0f0f;
-  --secondary:#c9a24d;
-  --bg:#fafafa;
-  --card:#fff;
-  --text:#222;
-}
+    html{
+      scroll-behavior:smooth;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
-body{background:var(--bg);color:var(--text);}
+    body{
+      min-height:100vh;
+      font-family:"Manrope", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 14% 14%, rgba(111,207,193,.1), transparent 24%),
+        radial-gradient(circle at 88% 10%, rgba(221,161,93,.16), transparent 24%),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      overflow-x:hidden;
+    }
 
-/* NAVBAR simple */
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  background:var(--card);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 40px;
-  box-shadow:0 3px 10px rgba(0,0,0,.1);
-  z-index:1000;
-}
-nav h1{color:var(--primary);}
-nav a{text-decoration:none;color:var(--primary);font-weight:500;}
-nav a:hover{color:var(--secondary);transition:.3s;}
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.18));
+    }
 
-/* HERO */
-.hero{
-  height:50vh;
-  background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") center/cover no-repeat fixed;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  text-align:center;
-  color:#fff;
-}
-.hero::after{
-  content:"";
-  position:absolute; inset:0;
-  background:rgba(0,0,0,.5);
-}
-.hero-content{
-  position:relative;
-  max-width:700px;
-  animation:fadeIn 1.2s ease;
-}
-.hero-content h2{font-size:48px;color:var(--secondary);}
-.hero-content p{font-size:18px;margin-top:10px;line-height:1.6;}
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
 
-/* CONTENT */
-section{padding:100px 60px;}
-section h3{font-size:32px;margin-bottom:30px;color:var(--primary);}
-section p{font-size:16px;line-height:1.8;max-width:800px;margin:auto;margin-bottom:20px;}
+    .container{
+      width:var(--container);
+      margin:0 auto;
+    }
 
-/* FOOTER */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(16px);
+      background:rgba(9,17,29,.72);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
 
-footer{text-align:center;padding:40px 20px;background:var(--primary);color:#fff;}
-footer a{color:var(--secondary);margin:0 10px;text-decoration:none;}
-footer a:hover{text-decoration:underline;}
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
 
-/* Animations */
-@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
-.hero-content{opacity:0;transform:translateY(40px);}
-</style>
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-badge{
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--gold), #96592c);
+      color:#fff;
+      font-weight:800;
+      letter-spacing:.08em;
+      box-shadow:0 14px 30px rgba(221,161,93,.24);
+    }
+
+    .brand-copy strong{
+      display:block;
+      font-size:1rem;
+      letter-spacing:.16em;
+    }
+
+    .brand-copy span{
+      display:block;
+      color:var(--soft);
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav a,
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:0 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .nav a:hover,
+    .button:hover{
+      transform:translateY(-2px);
+      border-color:rgba(221,161,93,.34);
+      background:rgba(255,255,255,.07);
+    }
+
+    .button-primary{
+      background:linear-gradient(135deg, var(--gold), #ab6633);
+      border-color:transparent;
+      color:#fff8ee;
+      font-weight:700;
+    }
+
+    .hero{
+      padding:50px 0 24px;
+    }
+
+    .hero-card{
+      position:relative;
+      overflow:hidden;
+      padding:38px;
+      border-radius:38px;
+      border:1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(135deg, rgba(8,14,24,.95), rgba(19,32,51,.96) 54%, rgba(151,92,45,.94) 100%);
+      box-shadow:var(--shadow);
+      isolation:isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(12px);
+      z-index:-1;
+    }
+
+    .hero-card::before{
+      width:240px;
+      height:240px;
+      top:-80px;
+      left:-60px;
+      background:rgba(111,207,193,.12);
+    }
+
+    .hero-card::after{
+      width:250px;
+      height:250px;
+      right:-80px;
+      bottom:-90px;
+      background:rgba(242,201,143,.12);
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.08);
+      color:var(--gold-soft);
+      font-size:.8rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    .hero h1,
+    .content h2{
+      font-family:"Cormorant Garamond", serif;
+      letter-spacing:-.03em;
+    }
+
+    .hero h1{
+      margin-top:18px;
+      font-size:clamp(2.8rem, 6vw, 4.8rem);
+      line-height:.95;
+    }
+
+    .hero p{
+      margin-top:16px;
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1.04rem;
+    }
+
+    .section{
+      padding:18px 0 46px;
+    }
+
+    .summary{
+      padding:22px;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(135deg, rgba(221,161,93,.12), rgba(111,207,193,.08));
+      box-shadow:var(--shadow);
+    }
+
+    .summary strong{
+      display:block;
+      margin-bottom:8px;
+      font-size:1.08rem;
+    }
+
+    .summary p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .content{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      padding:24px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg, var(--gold), var(--teal));
+    }
+
+    .content h2{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:1.55rem;
+      margin-bottom:12px;
+    }
+
+    .num{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.08);
+      color:var(--gold-soft);
+      font-size:.92rem;
+      font-weight:800;
+      font-family:"Manrope", sans-serif;
+      flex:none;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .footer{
+      padding:10px 0 36px;
+    }
+
+    .footer-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:20px 22px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--soft);
+    }
+
+    .footer-links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 900px){
+      .topbar-inner,
+      .footer-box{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav{
+        width:100%;
+        justify-content:flex-start;
+      }
+
+      .content{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero-card,
+      .card,
+      .summary{
+        padding:24px;
+      }
+
+      .nav a,
+      .button{
+        width:100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{
+        scroll-behavior:auto;
+      }
+
+      .reveal{
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Retour a l'accueil HILTON CAR">
+        <div class="brand-badge">HC</div>
+        <div class="brand-copy">
+          <strong>HILTON CAR</strong>
+          <span>Conditions Generales</span>
+        </div>
+      </a>
 
-<!-- NAV -->
-<nav>
-<h1>Hilton Car</h1>
-<a href="index.html">Retour au site</a>
-</nav>
+      <nav class="nav" aria-label="Navigation legale">
+        <a href="#conditions">Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="button button-primary" href="index.html">Retour au site</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-content">
-<h2>Conditions Générales</h2>
-<p>Veuillez lire attentivement nos conditions générales avant d’utiliser les services de Hilton Car.</p>
-</div>
-</section>
+  <main>
+    <section class="hero container">
+      <div class="hero-card reveal">
+        <span class="eyebrow">Location sans chauffeur &bull; Cadre contractuel</span>
+        <h1>Conditions Generales</h1>
+        <p>
+          Veuillez lire attentivement ces conditions avant d'utiliser les services de
+          HILTON CAR. Cette page a ete remaniee pour etre plus claire, plus lisible
+          et visuellement coherente avec le reste du site.
+        </p>
+      </div>
+    </section>
 
-<!-- CONTENT -->
-<section>
-<h3>1. Objet</h3>
-<p>Ces conditions régissent la location de véhicules sans chauffeur proposée par Hilton Car. En utilisant nos services, vous acceptez ces termes.</p>
+    <section class="section container" id="conditions">
+      <div class="summary reveal">
+        <strong>Resume</strong>
+        <p>
+          Les conditions ci-dessous couvrent la reservation, l'utilisation du vehicule,
+          la responsabilite, les donnees personnelles et les modalites de contact.
+        </p>
+      </div>
 
-<h3>2. Réservation et paiement</h3>
-<p>Les réservations doivent être confirmées avec des informations correctes. Le paiement doit être effectué selon les modalités indiquées au moment de la réservation.</p>
+      <div class="content">
+        <article class="card reveal">
+          <h2><span class="num">1</span> Objet</h2>
+          <p>
+            Ces conditions regissent la location de vehicules sans chauffeur proposee par
+            HILTON CAR. En utilisant nos services, vous acceptez ces termes.
+          </p>
+        </article>
 
-<h3>3. Annulation et modification</h3>
-<p>Vous pouvez annuler ou modifier votre réservation selon notre politique en vigueur. Des frais peuvent s’appliquer en fonction du délai avant la date prévue.</p>
+        <article class="card reveal">
+          <h2><span class="num">2</span> Reservation et paiement</h2>
+          <p>
+            Les reservations doivent etre confirmees avec des informations correctes.
+            Le paiement doit etre effectue selon les modalites indiquees au moment de la reservation.
+          </p>
+        </article>
 
-<h3>4. Utilisation des véhicules</h3>
-<p>Le véhicule doit être utilisé conformément aux lois locales et aux instructions de Hilton Car. Toute utilisation abusive ou illégale peut entraîner des pénalités.</p>
+        <article class="card reveal">
+          <h2><span class="num">3</span> Annulation et modification</h2>
+          <p>
+            Vous pouvez annuler ou modifier votre reservation selon notre politique en vigueur.
+            Des frais peuvent s'appliquer selon le delai avant la date prevue.
+          </p>
+        </article>
 
-<h3>5. Responsabilité</h3>
-<p>Hilton Car décline toute responsabilité en cas d’accident ou dommage survenu pendant l’utilisation du véhicule, sauf en cas de faute de notre part.</p>
+        <article class="card reveal">
+          <h2><span class="num">4</span> Utilisation des vehicules</h2>
+          <p>
+            Le vehicule doit etre utilise conformement aux lois locales et aux instructions
+            de HILTON CAR. Toute utilisation abusive ou illegale peut entrainer des penalites.
+          </p>
+        </article>
 
-<h3>6. Données personnelles</h3>
-<p>Les informations collectées sont utilisées uniquement pour traiter vos réservations et améliorer nos services, conformément à notre Privacy Policy.</p>
+        <article class="card reveal">
+          <h2><span class="num">5</span> Responsabilite</h2>
+          <p>
+            HILTON CAR decline toute responsabilite en cas d'accident ou de dommage survenu
+            pendant l'utilisation du vehicule, sauf en cas de faute de notre part.
+          </p>
+        </article>
 
-<h3>7. Modification des conditions</h3>
-<p>Hilton Car peut mettre à jour ces conditions à tout moment. Les utilisateurs sont invités à consulter régulièrement cette page.</p>
+        <article class="card reveal">
+          <h2><span class="num">6</span> Donnees personnelles</h2>
+          <p>
+            Les informations collectees sont utilisees uniquement pour traiter vos reservations
+            et ameliorer nos services, conformement a notre Privacy Policy.
+          </p>
+        </article>
 
-<h3>8. Contact</h3>
-<p>Pour toute question concernant ces conditions, contactez-nous à <a href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a>.</p>
-</section>
+        <article class="card reveal">
+          <h2><span class="num">7</span> Modification des conditions</h2>
+          <p>
+            HILTON CAR peut mettre a jour ces conditions a tout moment. Les utilisateurs sont
+            invites a consulter regulierement cette page.
+          </p>
+        </article>
 
-<!-- FOOTER -->
-<footer>
-<div style="margin-bottom:10px;">
-<a href="privacy.html" target="_blank">Privacy Policy</a> |
-<a href="conditions.html" target="_blank">Conditions Générales</a> |
-<a href="index.html">Retour au site</a>
-</div>
-<p>© 2026 Hilton Car – Rabat</p>
-</footer>
+        <article class="card reveal">
+          <h2><span class="num">8</span> Contact</h2>
+          <p>
+            Pour toute question concernant ces conditions, contactez-nous a
+            <a href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a> ou appelez le 05 37 29 98 29.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
 
-<script>
-// Animation Hero
-window.addEventListener('load',()=>{
-  document.querySelector('.hero-content').style.opacity=1;
-  document.querySelector('.hero-content').style.transform='translateY(0)';
-});
-</script>
+  <footer class="footer container">
+    <div class="footer-box">
+      <p>&copy; 2026 HILTON CAR - Rabat</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:hiltoncar@yahoo.com">Contact</a>
+      </div>
+    </div>
+  </footer>
 
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
 </body>
 </html>

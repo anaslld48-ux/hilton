@@ -1,313 +1,1143 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hilton Car | Location de voitures à Rabat</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HILTON CAR | Location de voitures a Rabat</title>
+  <meta name="description" content="HILTON CAR propose la location de voitures sans chauffeur a Rabat avec contact direct, flotte variee et informations legales claires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a1220;
+      --bg-deep:#060b14;
+      --panel:#111c2f;
+      --panel-soft:rgba(17,28,47,.76);
+      --panel-light:#18263d;
+      --text:#f5f0e6;
+      --muted:#c3c0ba;
+      --line:rgba(255,255,255,.1);
+      --gold:#d9a15d;
+      --gold-soft:#f4c991;
+      --teal:#7bc8ba;
+      --sand:#f1e0c6;
+      --shadow:0 28px 80px rgba(0,0,0,.38);
+      --radius-xl:34px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --container:min(1180px, calc(100% - 32px));
+    }
 
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
 
-<style>
-:root{
-  --primary:#0f0f0f;
-  --secondary:#c9a24d;
-  --bg:#fafafa;
-  --card:#fff;
-  --text:#222;
-}
+    html{
+      scroll-behavior:smooth;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
-body{background:var(--bg);color:var(--text);overflow-x:hidden;}
+    body{
+      min-height:100vh;
+      font-family:"Manrope", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(123,200,186,.14), transparent 30%),
+        radial-gradient(circle at 82% 10%, rgba(217,161,93,.18), transparent 28%),
+        linear-gradient(180deg, #0e1727 0%, var(--bg-deep) 100%);
+      overflow-x:hidden;
+    }
 
-/* NAVBAR */
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  background:var(--card);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 60px;
-  box-shadow:0 3px 10px rgba(0,0,0,.1);
-  z-index:1000;
-}
-nav h1{color:var(--primary);}
-nav ul{display:flex;gap:25px;list-style:none;}
-nav a{text-decoration:none;color:var(--primary);font-weight:500;}
-nav a:hover{color:var(--secondary);transition:.3s;}
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.8), rgba(0,0,0,.15));
+    }
 
-/* HERO avec parallax */
-.hero{
-  height:90vh;
-  background:url("https://images.unsplash.com/photo-1563720223185-11003d516935") center/cover no-repeat fixed;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  text-align:center;
-  color:#fff;
-}
-.hero::after{
-  content:"";
-  position:absolute; inset:0;
-  background:rgba(0,0,0,.5);
-}
-.hero-content{
-  position:relative;
-  max-width:600px;
-  animation:fadeIn 1.2s ease;
-}
-.hero h2{font-size:50px;margin-bottom:15px;}
-.hero span{color:var(--secondary);}
-.hero p{font-size:18px;margin-bottom:20px;}
-.hero .btn{
-  padding:14px 28px;
-  background:var(--secondary);
-  color:#fff;
-  border:none;
-  border-radius:30px;
-  cursor:pointer;
-  font-weight:600;
-  transition:.3s;
-}
-.hero .btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.2);}
-@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    img{
+      display:block;
+      width:100%;
+    }
 
-/* SECTION TITLES */
-section{padding:100px 60px;position:relative;z-index:1;}
-section h3{font-size:32px;margin-bottom:40px;color:var(--primary);text-align:center;}
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
 
-/* ABOUT */
-#about{
-  background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70") center/cover no-repeat fixed;
-  color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);
-}
-#about p{max-width:700px;margin:auto;font-size:16px;line-height:1.6;text-align:center;}
+    .container{
+      width:var(--container);
+      margin:0 auto;
+    }
 
-/* SERVICES */
-#services{background:var(--bg);}
-.services{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:25px;
-}
-.service{
-  background:var(--card);
-  padding:30px;
-  border-radius:15px;
-  text-align:center;
-  box-shadow:0 10px 25px rgba(0,0,0,.05);
-  transition:.3s;
-}
-.service:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.1);}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(6,11,20,.72);
+      backdrop-filter:blur(18px);
+    }
 
-/* FLEET */
-#fleet{background:url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023") center/cover no-repeat fixed;}
-.fleet{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:30px;
-}
-.car{
-  position:relative;
-  border-radius:15px;
-  overflow:hidden;
-  cursor:pointer;
-  box-shadow:0 10px 25px rgba(0,0,0,.05);
-  transition:.4s;
-}
-.car img{width:100%;height:220px;object-fit:cover;transition:.4s;}
-.car:hover img{transform:scale(1.1);}
-.car-info{
-  position:absolute;
-  bottom:0;
-  width:100%;
-  padding:15px;
-  background:rgba(0,0,0,.6);
-  color:#fff;
-  transform:translateY(100%);
-  transition:.4s;
-}
-.car:hover .car-info{transform:translateY(0);}
-.car-info h4{margin-bottom:5px;}
-.car-info p{font-size:14px;margin-bottom:10px;}
-.car-info button{
-  padding:8px 20px;
-  border:none;
-  border-radius:20px;
-  background:var(--secondary);
-  color:#fff;
-  font-weight:600;
-  cursor:pointer;
-  transition:.3s;
-}
-.car-info button:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,.2);}
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:16px 0;
+    }
 
-/* RESERVATION */
-#reservation{background:var(--bg);}
-form{max-width:400px;margin:auto;display:grid;gap:15px;}
-input,select{padding:12px;border-radius:8px;border:1px solid #ccc;}
-form button{padding:12px;border:none;border-radius:30px;background:var(--secondary);color:#fff;font-weight:600;cursor:pointer;transition:.3s;}
-form button:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,.1);}
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
 
-/* MAP */
-#map{background:var(--bg);}
-.map-container{max-width:800px;margin:auto;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1);}
+    .brand-mark{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--gold), #885127);
+      color:#fff8ee;
+      box-shadow:0 16px 32px rgba(217,161,93,.28);
+      font-weight:800;
+      letter-spacing:.08em;
+    }
 
-/* CONTACT */
-#contact{background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") center/cover no-repeat fixed;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);}
-#contact p{max-width:600px;margin:auto;font-size:16px;line-height:1.6;text-align:center;}
+    .brand-copy strong{
+      display:block;
+      font-size:1rem;
+      letter-spacing:.18em;
+    }
 
-/* FOOTER */
-footer{text-align:center;padding:40px 20px;background:var(--primary);color:#fff;}
-footer a{color:var(--secondary);margin:0 10px;text-decoration:none;}
-footer a:hover{text-decoration:underline;}
+    .brand-copy span{
+      display:block;
+      color:var(--muted);
+      font-size:.78rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
 
-@media(max-width:768px){
-  nav{padding:15px;}
-  section{padding:80px 20px;}
-  .hero h2{font-size:36px;}
-}
-</style>
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav a,
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:46px;
+      padding:0 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+      cursor:pointer;
+    }
+
+    .nav a:hover,
+    .button:hover{
+      transform:translateY(-2px);
+      border-color:rgba(217,161,93,.36);
+      background:rgba(255,255,255,.06);
+      box-shadow:0 12px 30px rgba(0,0,0,.18);
+    }
+
+    .button-primary{
+      background:linear-gradient(135deg, var(--gold), #a76231);
+      border-color:transparent;
+      color:#fffaf0;
+      font-weight:700;
+    }
+
+    .button-primary:hover{
+      background:linear-gradient(135deg, #e8b36e, #b86935);
+    }
+
+    main section{
+      scroll-margin-top:96px;
+    }
+
+    .hero{
+      padding:48px 0 28px;
+    }
+
+    .hero-shell{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:40px;
+      padding:38px;
+      background:
+        linear-gradient(135deg, rgba(9,16,29,.96), rgba(16,28,48,.94) 52%, rgba(95,59,32,.9) 100%);
+      box-shadow:var(--shadow);
+      isolation:isolate;
+    }
+
+    .hero-shell::before,
+    .hero-shell::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(12px);
+      z-index:-1;
+    }
+
+    .hero-shell::before{
+      width:260px;
+      height:260px;
+      top:-90px;
+      left:-100px;
+      background:rgba(123,200,186,.16);
+    }
+
+    .hero-shell::after{
+      width:300px;
+      height:300px;
+      right:-100px;
+      bottom:-120px;
+      background:rgba(217,161,93,.18);
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--gold-soft);
+      font-size:.78rem;
+      font-weight:700;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0, 1.2fr) minmax(320px, .86fr);
+      gap:28px;
+      align-items:center;
+      margin-top:22px;
+    }
+
+    .hero-copy h1{
+      max-width:10ch;
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(3.2rem, 8vw, 6rem);
+      line-height:.93;
+      letter-spacing:-.04em;
+    }
+
+    .hero-copy p{
+      max-width:670px;
+      margin-top:18px;
+      color:var(--muted);
+      font-size:1.04rem;
+      line-height:1.8;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+
+    .hero-notes{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:14px;
+      margin-top:32px;
+    }
+
+    .metric{
+      padding:18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .metric strong{
+      display:block;
+      font-size:1rem;
+      margin-bottom:6px;
+    }
+
+    .metric span{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.5;
+    }
+
+    .hero-panel{
+      overflow:hidden;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(8,12,20,.55);
+      box-shadow:0 18px 40px rgba(0,0,0,.22);
+    }
+
+    .hero-panel img{
+      aspect-ratio:4 / 4.6;
+      object-fit:cover;
+    }
+
+    .hero-panel-copy{
+      padding:22px 22px 24px;
+      background:linear-gradient(180deg, rgba(11,16,26,.1), rgba(11,16,26,.92));
+    }
+
+    .hero-panel-copy span{
+      display:block;
+      color:var(--gold-soft);
+      font-size:.8rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    .hero-panel-copy strong{
+      display:block;
+      margin-top:10px;
+      font-size:1.3rem;
+      line-height:1.35;
+    }
+
+    .hero-panel-copy p{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .hero-panel-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .section{
+      padding:28px 0 60px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:22px;
+      margin-bottom:26px;
+    }
+
+    .section-head h2{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(2rem, 4vw, 3.4rem);
+      line-height:1;
+      letter-spacing:-.03em;
+    }
+
+    .section-head p{
+      max-width:520px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .pillars{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      padding:24px;
+      border-radius:var(--radius-lg);
+      border:1px solid var(--line);
+      background:var(--panel-soft);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg, var(--gold), var(--teal));
+    }
+
+    .card h3{
+      font-size:1.16rem;
+      margin-bottom:10px;
+    }
+
+    .card p,
+    .card li{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .card ul{
+      padding-left:18px;
+      margin-top:14px;
+    }
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) minmax(280px, .8fr);
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .company-details{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px;
+      margin-top:20px;
+    }
+
+    .detail{
+      padding:16px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+    }
+
+    .detail span{
+      display:block;
+      color:var(--gold-soft);
+      font-size:.76rem;
+      font-weight:700;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    .detail strong,
+    .detail p{
+      font-size:1rem;
+      line-height:1.65;
+    }
+
+    .detail p{
+      color:var(--text);
+    }
+
+    .fleet-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .fleet-card{
+      overflow:hidden;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(8,12,20,.96));
+      box-shadow:var(--shadow);
+    }
+
+    .fleet-card img{
+      aspect-ratio:4 / 3;
+      object-fit:cover;
+    }
+
+    .fleet-copy{
+      padding:22px;
+    }
+
+    .fleet-copy small{
+      display:block;
+      color:var(--gold-soft);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .fleet-copy h3{
+      font-size:1.32rem;
+      margin-bottom:10px;
+    }
+
+    .fleet-copy p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .fleet-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .service-card{
+      min-height:100%;
+      padding:24px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(10,17,29,.92));
+      box-shadow:var(--shadow);
+    }
+
+    .service-card strong{
+      display:block;
+      font-size:1.1rem;
+      margin-bottom:10px;
+    }
+
+    .service-card p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:minmax(0, 1.08fr) minmax(300px, .92fr);
+      gap:18px;
+    }
+
+    .map-shell{
+      overflow:hidden;
+      min-height:100%;
+      border-radius:var(--radius-xl);
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(10,16,27,.82);
+      box-shadow:var(--shadow);
+    }
+
+    .map-shell iframe{
+      display:block;
+      width:100%;
+      height:100%;
+      min-height:440px;
+      border:0;
+      filter:grayscale(.15) saturate(.9);
+    }
+
+    .contact-card{
+      display:grid;
+      gap:16px;
+    }
+
+    .contact-actions{
+      display:grid;
+      gap:12px;
+      margin-top:8px;
+    }
+
+    .contact-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      appearance:none;
+      padding:16px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      font:inherit;
+      text-align:left;
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .contact-link:hover{
+      transform:translateY(-2px);
+      border-color:rgba(123,200,186,.32);
+      background:rgba(255,255,255,.07);
+    }
+
+    .contact-link strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:1rem;
+    }
+
+    .contact-link span{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.5;
+    }
+
+    .legal-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .legal-card{
+      padding:24px;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.09);
+      background:
+        linear-gradient(145deg, rgba(17,28,47,.96), rgba(11,17,29,.96));
+      box-shadow:var(--shadow);
+    }
+
+    .legal-card span{
+      display:inline-flex;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      color:var(--gold-soft);
+      font-size:.76rem;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .legal-card h3{
+      margin-top:14px;
+      font-size:1.3rem;
+    }
+
+    .legal-card p{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .legal-card a{
+      margin-top:20px;
+    }
+
+    .footer{
+      padding:0 0 34px;
+    }
+
+    .footer-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:20px 22px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+
+    .footer-links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a:hover{
+      color:var(--sand);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 1080px){
+      .hero-grid,
+      .story-grid,
+      .contact-grid,
+      .services-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .fleet-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-copy h1{
+        max-width:none;
+      }
+    }
+
+    @media (max-width: 900px){
+      .topbar-inner,
+      .section-head,
+      .footer-box{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav{
+        width:100%;
+        justify-content:flex-start;
+      }
+
+      .hero-grid,
+      .pillars,
+      .story-grid,
+      .company-details,
+      .services-grid,
+      .contact-grid,
+      .legal-grid,
+      .hero-notes{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero-shell,
+      .card,
+      .legal-card{
+        padding:24px;
+      }
+
+      .hero{
+        padding-top:26px;
+      }
+
+      .button,
+      .nav a{
+        width:100%;
+      }
+
+      .hero-actions,
+      .fleet-actions,
+      .hero-panel-actions{
+        flex-direction:column;
+      }
+
+      .brand-copy strong{
+        font-size:.92rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{
+        scroll-behavior:auto;
+      }
+
+      .reveal{
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="HILTON CAR accueil">
+        <div class="brand-mark">HC</div>
+        <div class="brand-copy">
+          <strong>HILTON CAR</strong>
+          <span>Rabat - Location sans chauffeur</span>
+        </div>
+      </a>
 
-<!-- NAV -->
-<nav>
-<h1>HILTON CAR</h1>
-<ul>
-<li><a href="#about">Société</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#fleet">Flotte</a></li>
-<li><a href="#reservation">Réservation</a></li>
-<li><a href="#map">Localisation</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#societe">Societe</a>
+        <a href="#flotte">Flotte</a>
+        <a href="#services">Services</a>
+        <a href="#adresse">Adresse</a>
+        <a href="#legal">Legal</a>
+        <a class="button button-primary" href="tel:0537299829">Nous appeler</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-content">
-<h2>Hilton <span>Car</span></h2>
-<p>Location de voitures sans chauffeur à Rabat</p>
-<button class="btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver Maintenant</button>
-</div>
-</section>
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-shell reveal">
+        <span class="eyebrow">Rabat, Maroc &bull; Contact direct &bull; Flotte selectionnee</span>
 
-<!-- ABOUT -->
-<section id="about">
-<h3>Informations Société</h3>
-<p>DUNS : 354155782 | RC : 78755 – Tribunal de Rabat | ICE : 001435734000068 | Forme juridique : SARL | Capital : 7 000 000 DHS | Adresse : Rue Abdelaziz Fechtali, Résidence Bismillah, RDC C2, Agdal – Rabat</p>
-</section>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>La route commence avec une presence plus nette.</h1>
+            <p>
+              HILTON CAR met en avant une location de voitures sans chauffeur plus claire,
+              plus premium et plus rassurante. Le site met l'accent sur l'essentiel :
+              la flotte, les coordonnees, les informations de societe et les pages legales.
+            </p>
 
-<!-- SERVICES -->
-<section id="services">
-<h3>Nos Services</h3>
-<div class="services">
-<div class="service">Location courte et longue durée</div>
-<div class="service">Voitures économiques & premium</div>
-<div class="service">Tourisme & déplacements professionnels</div>
-<div class="service">Service fiable à Rabat & environs</div>
-</div>
-</section>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#flotte">Voir la flotte</a>
+              <a class="button" href="mailto:hiltoncar@yahoo.com?subject=Demande%20de%20location%20HILTON%20CAR">Envoyer un email</a>
+              <a class="button" href="privacy.html">Privacy Policy</a>
+            </div>
 
-<!-- FLEET -->
-<section id="fleet">
-<h3>Notre Flotte</h3>
-<div class="fleet">
-<div class="car">
-<img src="https://images.unsplash.com/photo-1555215695-3004980ad54c">
-<div class="car-info">
-<h4>Mercedes Classe E</h4>
-<p>Automatique • Confort</p>
-<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
-</div>
-</div>
+            <div class="hero-notes">
+              <div class="metric">
+                <strong>Service local</strong>
+                <span>Une presence a Rabat avec une adresse claire et un contact rapide.</span>
+              </div>
+              <div class="metric">
+                <strong>Demande simple</strong>
+                <span>Telephone ou email, sans creation de compte ni paiement en ligne.</span>
+              </div>
+              <div class="metric">
+                <strong>Base legale visible</strong>
+                <span>DUNS, RC, ICE et pages de confidentialite accessibles en un clic.</span>
+              </div>
+            </div>
+          </div>
 
-<div class="car">
-<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
-<div class="car-info">
-<h4>BMW Série 5</h4>
-<p>Business • Élégance</p>
-<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
-</div>
-</div>
+          <aside class="hero-panel">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Voiture premium devant une architecture moderne" loading="eager">
+            <div class="hero-panel-copy">
+              <span>Signature visuelle</span>
+              <strong>Un site plus haut de gamme, sans compliquer le parcours client.</strong>
+              <p>
+                Le visiteur decouvre vos vehicules, vos points de contact et vos engagements
+                de confidentialite dans une seule experience responsive.
+              </p>
+              <div class="hero-panel-actions">
+                <a class="button button-primary" href="tel:0537299829">05 37 29 98 29</a>
+                <a class="button" href="#adresse">Trouver l'adresse</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-<div class="car">
-<img src="https://images.unsplash.com/photo-1549924231-f129b911e442">
-<div class="car-info">
-<h4>SUV Premium</h4>
-<p>Famille • Voyage</p>
-<button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
-</div>
-</div>
-</div>
-</section>
+    <section class="section container">
+      <div class="pillars">
+        <article class="card reveal">
+          <h3>Presentation plus credible</h3>
+          <p>
+            Le design combine une palette plus luxueuse, une meilleure hierarchie visuelle
+            et des blocs plus lisibles pour inspirer confiance des le premier ecran.
+          </p>
+        </article>
+        <article class="card reveal">
+          <h3>Confidentialite coherente</h3>
+          <p>
+            Le site oriente les demandes vers le telephone et l'email afin de rester aligne
+            avec la page de privacy policy et l'absence de reservation en ligne.
+          </p>
+        </article>
+        <article class="card reveal">
+          <h3>Pages legales visibles</h3>
+          <p>
+            Les visiteurs peuvent acceder rapidement a la privacy policy et aux conditions
+            depuis la navigation et le pied de page.
+          </p>
+        </article>
+      </div>
+    </section>
 
-<!-- RESERVATION -->
-<section id="reservation">
-<h3>Réservation</h3>
-<form onsubmit="sendForm(event)">
-<input type="text" placeholder="Nom complet" required>
-<input type="tel" placeholder="Téléphone" required>
-<select>
-<option>Mercedes Classe E</option>
-<option>BMW Série 5</option>
-<option>SUV Premium</option>
-</select>
-<input type="date" required>
-<input type="date" required>
-<button type="submit">Envoyer la demande</button>
-</form>
-<p id="confirm" style="text-align:center;color:green;margin-top:15px;"></p>
-</section>
+    <section class="section container" id="societe">
+      <div class="section-head reveal">
+        <div>
+          <h2>Une presence claire, pas un site anonyme.</h2>
+        </div>
+        <p>
+          Cette section met en avant les informations de societe pour rendre la marque
+          plus serieuse, plus lisible et plus simple a verifier.
+        </p>
+      </div>
 
-<!-- MAP -->
-<section id="map">
-<h3>Notre Localisation</h3>
-<div class="map-container">
-<iframe src="https://www.google.com/maps?q=Rue%20Abdelaziz%20Fechtali%20Agdal%20Rabat&output=embed" width="100%" height="400" style="border:0;" loading="lazy"></iframe>
-</div>
-</section>
+      <div class="story-grid">
+        <article class="card reveal">
+          <h3>Informations de societe</h3>
+          <p>
+            HILTON CAR exerce l'activite de location de voitures sans chauffeur a Rabat.
+            Le site met a disposition les informations administratives utiles ainsi que les
+            moyens de contact directs.
+          </p>
 
-<!-- CONTACT -->
-<section id="contact">
-<h3>Contact</h3>
-<p>Tél : 05 37 29 98 29 | Fax : 05 37 29 98 28 | Email : hiltoncar@yahoo.com | Site : www.hiltoncar.ma</p>
-</section>
+          <div class="company-details">
+            <div class="detail">
+              <span>DUNS</span>
+              <strong>354155782</strong>
+            </div>
+            <div class="detail">
+              <span>RC</span>
+              <strong>78755 - Tribunal de Rabat</strong>
+            </div>
+            <div class="detail">
+              <span>ICE</span>
+              <strong>001435734000068</strong>
+            </div>
+            <div class="detail">
+              <span>Forme juridique</span>
+              <strong>SARL</strong>
+            </div>
+            <div class="detail">
+              <span>Capital</span>
+              <strong>7 000 000 DHS</strong>
+            </div>
+            <div class="detail">
+              <span>Activite</span>
+              <strong>Location de voitures sans chauffeur</strong>
+            </div>
+          </div>
+        </article>
 
-<!-- FOOTER -->
-<footer>
-<a href="privacy.html">Privacy Policy</a>
-<a href="conditions.html">Conditions Générales</a>
-<p>© 2026 Hilton Car – Rabat</p>
-</footer>
+        <article class="card reveal">
+          <h3>Pourquoi ce nouveau style</h3>
+          <ul>
+            <li>Navigation plus nette et plus facile sur mobile.</li>
+            <li>Hero plus fort avec appel a l'action visible.</li>
+            <li>Sections legales mieux integrees au site principal.</li>
+            <li>Experience plus premium sans dependre d'un CMS.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-<script>
-// Confirmation réservation
-function sendForm(e){
-e.preventDefault();
-document.getElementById("confirm").innerText = "✅ Votre demande de réservation a été envoyée. Notre équipe vous contactera rapidement.";
-}
+    <section class="section container" id="flotte">
+      <div class="section-head reveal">
+        <div>
+          <h2>Une flotte presentee comme une collection.</h2>
+        </div>
+        <p>
+          Les vehicules sont mis en scene dans des cartes plus editoriales, avec des actions
+          simples pour lancer une demande.
+        </p>
+      </div>
 
-// Scroll animation simple
-const items = document.querySelectorAll('.car, .service, .hero-content');
-const observer = new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.style.opacity=1;
-entry.target.style.transform="translateY(0)";
-}
-});
-},{threshold:.2});
-items.forEach(el=>{
-el.style.opacity=0;
-el.style.transform="translateY(40px)";
-observer.observe(el);
-});
-</script>
+      <div class="fleet-grid">
+        <article class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54c?auto=format&fit=crop&w=1200&q=80" alt="Berline premium noire" loading="lazy">
+          <div class="fleet-copy">
+            <small>Business Sedan</small>
+            <h3>Mercedes Classe E</h3>
+            <p>
+              Une option elegante pour les rendez-vous, les transferts ou les sejours
+              qui demandent davantage de confort.
+            </p>
+            <div class="fleet-actions">
+              <a class="button button-primary" href="tel:0537299829">Appeler</a>
+              <a class="button" href="mailto:hiltoncar@yahoo.com?subject=Demande%20Mercedes%20Classe%20E">Demander par email</a>
+            </div>
+          </div>
+        </article>
 
+        <article class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="Berline de luxe sur route" loading="lazy">
+          <div class="fleet-copy">
+            <small>Executive Drive</small>
+            <h3>BMW Serie 5</h3>
+            <p>
+              Une silhouette plus statutaire, adaptee aux deplacements professionnels
+              et aux trajets urbains de standing.
+            </p>
+            <div class="fleet-actions">
+              <a class="button button-primary" href="tel:0537299829">Appeler</a>
+              <a class="button" href="mailto:hiltoncar@yahoo.com?subject=Demande%20BMW%20Serie%205">Demander par email</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80" alt="SUV premium blanc" loading="lazy">
+          <div class="fleet-copy">
+            <small>Family Travel</small>
+            <h3>SUV Premium</h3>
+            <p>
+              Une proposition plus spacieuse pour les familles, les longs trajets
+              et les besoins de polyvalence.
+            </p>
+            <div class="fleet-actions">
+              <a class="button button-primary" href="tel:0537299829">Appeler</a>
+              <a class="button" href="mailto:hiltoncar@yahoo.com?subject=Demande%20SUV%20Premium">Demander par email</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="services">
+      <div class="section-head reveal">
+        <div>
+          <h2>Des services plus lisibles en quelques blocs.</h2>
+        </div>
+        <p>
+          Plutot qu'une page surchargee, la structure met en avant vos offres essentielles
+          dans un rythme visuel plus propre.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <strong>Courte et longue duree</strong>
+          <p>Une presentation simple pour les besoins ponctuels comme pour les locations plus installees.</p>
+        </article>
+        <article class="service-card reveal">
+          <strong>Vehicules economiques et premium</strong>
+          <p>Le visiteur comprend rapidement que la flotte couvre differents niveaux de confort et d'usage.</p>
+        </article>
+        <article class="service-card reveal">
+          <strong>Rabat et environs</strong>
+          <p>Le site souligne votre ancrage local avec adresse, telephone, email et carte integree.</p>
+        </article>
+        <article class="service-card reveal">
+          <strong>Parcours sans friction</strong>
+          <p>Pas de formulaire intrusif ici : le client vous contacte directement selon le canal de son choix.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="adresse">
+      <div class="section-head reveal">
+        <div>
+          <h2>Adresse, contact et acces rapide.</h2>
+        </div>
+        <p>
+          Cette zone remplace le formulaire par un contact direct, plus coherent avec
+          votre politique de confidentialite.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="map-shell reveal">
+          <iframe src="https://www.google.com/maps?q=Rue%20Abdelaziz%20Fechtali%20Residence%20Bismillah%20Agdal%20Rabat&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte HILTON CAR"></iframe>
+        </div>
+
+        <div class="contact-card">
+          <article class="card reveal">
+            <h3>Coordonnees principales</h3>
+            <p>
+              Rue Abdelaziz Fechtali Residence Bismillah Rez De Chaussee C2 Agdal - Agdal Riyad (AR), Rabat
+            </p>
+
+            <div class="contact-actions">
+              <a class="contact-link" href="tel:0537299829">
+                <div>
+                  <strong>Telephone</strong>
+                  <span>05 37 29 98 29</span>
+                </div>
+                <span>Appeler</span>
+              </a>
+              <a class="contact-link" href="mailto:hiltoncar@yahoo.com">
+                <div>
+                  <strong>Email</strong>
+                  <span>hiltoncar@yahoo.com</span>
+                </div>
+                <span>Ecrire</span>
+              </a>
+              <button class="contact-link" type="button" onclick="copyAddress()">
+                <div>
+                  <strong>Adresse de service</strong>
+                  <span>Copier l'adresse pour navigation ou partage</span>
+                </div>
+                <span>Copier</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card reveal" id="legal">
+            <h3>Pages legales</h3>
+            <p>
+              Les pages legales sont traitees comme une partie du site, pas comme une page
+              oubliee. Cela renforce la clarte et la confiance.
+            </p>
+            <div class="contact-actions">
+              <a class="contact-link" href="privacy.html">
+                <div>
+                  <strong>Privacy Policy</strong>
+                  <span>Politique dediee sur les donnees et la confidentialite.</span>
+                </div>
+                <span>Ouvrir</span>
+              </a>
+              <a class="contact-link" href="condition.html">
+                <div>
+                  <strong>Conditions Generales</strong>
+                  <span>Version separee des conditions de service.</span>
+                </div>
+                <span>Ouvrir</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="legal-grid">
+        <article class="legal-card reveal">
+          <span>Privacy</span>
+          <h3>Politique de confidentialite separee et plus moderne</h3>
+          <p>
+            J'ai integre votre contenu de privacy policy dans une page distincte, avec une
+            mise en page premium et une structure plus professionnelle.
+          </p>
+          <a class="button button-primary" href="privacy.html">Voir la privacy policy</a>
+        </article>
+        <article class="legal-card reveal">
+          <span>Conditions</span>
+          <h3>Navigation legale coherente</h3>
+          <p>
+            Les liens juridiques utilisent maintenant les bons fichiers et restent visibles
+            depuis l'accueil et les pages secondaires.
+          </p>
+          <a class="button" href="condition.html">Voir les conditions</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-box">
+      <p>&copy; 2026 HILTON CAR - Rabat</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="condition.html">Conditions Generales</a>
+        <a href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    function copyAddress() {
+      const text = "Rue Abdelaziz Fechtali Residence Bismillah Rez De Chaussee C2 Agdal - Agdal Riyad (AR), Rabat";
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          alert("Adresse copiee avec succes.");
+        })
+        .catch(() => {
+          alert("Impossible de copier l'adresse.");
+        });
+    }
+  </script>
 </body>
 </html>

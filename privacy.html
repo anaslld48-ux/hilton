@@ -1,130 +1,759 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hilton Car | Privacy Policy</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HILTON CAR | Data &amp; Privacy</title>
+  <meta name="description" content="HILTON CAR privacy policy page covering app behavior, data collection, storage, contact actions, and company information.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#08111d;
+      --bg-2:#101b2b;
+      --card:rgba(20,34,53,.82);
+      --card-solid:#17273c;
+      --line:rgba(255,255,255,.1);
+      --text:#f8f4ec;
+      --muted:#cbc2b6;
+      --soft:#8ca0b9;
+      --gold:#e3a15d;
+      --gold-soft:#ffcd93;
+      --teal:#63d4c4;
+      --shadow:0 26px 70px rgba(0,0,0,.36);
+      --radius-xl:34px;
+      --radius-lg:24px;
+      --container:min(1160px, calc(100% - 32px));
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
 
-<style>
-:root{
-  --primary:#0f0f0f;
-  --secondary:#c9a24d;
-  --bg:#fafafa;
-  --card:#fff;
-  --text:#222;
-}
+    html{
+      scroll-behavior:smooth;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
-body{background:var(--bg);color:var(--text);}
+    body{
+      min-height:100vh;
+      font-family:"Manrope", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99,212,196,.1), transparent 24%),
+        radial-gradient(circle at 86% 8%, rgba(227,161,93,.16), transparent 26%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      overflow-x:hidden;
+    }
 
-/* NAVBAR simple */
-nav{
-  position:fixed;
-  top:0;
-  width:100%;
-  background:var(--card);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 40px;
-  box-shadow:0 3px 10px rgba(0,0,0,.1);
-  z-index:1000;
-}
-nav h1{color:var(--primary);}
-nav a{text-decoration:none;color:var(--primary);font-weight:500;}
-nav a:hover{color:var(--secondary);transition:.3s;}
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.18));
+    }
 
-/* HERO */
-.hero{
-  height:50vh;
-  background:url("https://images.unsplash.com/photo-1525609004556-c46c7d6cf023") center/cover no-repeat fixed;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  text-align:center;
-  color:#fff;
-}
-.hero::after{
-  content:"";
-  position:absolute; inset:0;
-  background:rgba(0,0,0,.5);
-}
-.hero-content{
-  position:relative;
-  max-width:700px;
-  animation:fadeIn 1.2s ease;
-}
-.hero-content h2{font-size:48px;color:var(--secondary);}
-.hero-content p{font-size:18px;margin-top:10px;line-height:1.6;}
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
 
-/* CONTENT */
-section{padding:100px 60px;}
-section h3{font-size:32px;margin-bottom:30px;color:var(--primary);}
-section p{font-size:16px;line-height:1.8;max-width:800px;margin:auto;margin-bottom:20px;}
+    .container{
+      width:var(--container);
+      margin:0 auto;
+    }
 
-/* FOOTER */
-footer{text-align:center;padding:40px 20px;background:var(--primary);color:#fff;}
-footer a{color:var(--secondary);margin:0 10px;text-decoration:none;}
-footer a:hover{text-decoration:underline;}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(16px);
+      background:rgba(8,17,29,.7);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
 
-/* Animations */
-@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
-.hero-content{opacity:0;transform:translateY(40px);}
-</style>
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-badge{
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--gold), #9b5b2c);
+      color:#fff;
+      font-weight:800;
+      letter-spacing:.08em;
+      box-shadow:0 14px 30px rgba(227,161,93,.24);
+    }
+
+    .brand-copy strong{
+      display:block;
+      letter-spacing:.16em;
+      font-size:1rem;
+    }
+
+    .brand-copy span{
+      display:block;
+      color:var(--soft);
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav a,
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:0 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .nav a:hover,
+    .button:hover{
+      transform:translateY(-2px);
+      border-color:rgba(227,161,93,.34);
+      background:rgba(255,255,255,.07);
+    }
+
+    .button-primary{
+      background:linear-gradient(135deg, var(--gold), #aa6733);
+      border-color:transparent;
+      color:#fff8ee;
+      font-weight:700;
+    }
+
+    .hero{
+      padding:52px 0 26px;
+    }
+
+    .hero-card{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:38px;
+      background:
+        linear-gradient(135deg, rgba(7,13,22,.95), rgba(21,34,53,.96) 54%, rgba(155,90,43,.95) 100%);
+      box-shadow:var(--shadow);
+      padding:40px;
+      isolation:isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(12px);
+      z-index:-1;
+    }
+
+    .hero-card::before{
+      width:250px;
+      height:250px;
+      background:rgba(99,212,196,.12);
+      top:-70px;
+      right:-60px;
+    }
+
+    .hero-card::after{
+      width:220px;
+      height:220px;
+      background:rgba(255,205,147,.1);
+      bottom:-70px;
+      left:-40px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.08);
+      color:var(--gold-soft);
+      font-size:.8rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0, 1.45fr) minmax(290px, .9fr);
+      gap:26px;
+      align-items:end;
+      margin-top:18px;
+    }
+
+    h1,
+    h2{
+      font-family:"Cormorant Garamond", serif;
+      letter-spacing:-.03em;
+    }
+
+    h1{
+      font-size:clamp(2.8rem, 6vw, 5rem);
+      line-height:.95;
+    }
+
+    .hero-copy p{
+      margin-top:16px;
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1.03rem;
+    }
+
+    .hero-meta{
+      display:grid;
+      gap:14px;
+    }
+
+    .glass{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .glass .label{
+      display:block;
+      color:var(--soft);
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      margin-bottom:8px;
+    }
+
+    .glass .value{
+      font-weight:700;
+      line-height:1.6;
+    }
+
+    .section{
+      padding:18px 0 46px;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns:86px 1fr;
+      gap:18px;
+      align-items:center;
+      padding:22px;
+      border-radius:28px;
+      border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(135deg, rgba(227,161,93,.12), rgba(99,212,196,.08));
+      box-shadow:var(--shadow);
+    }
+
+    .summary-icon{
+      width:72px;
+      height:72px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      font-size:1.6rem;
+      font-weight:800;
+      background:linear-gradient(135deg, var(--gold), #915629);
+      box-shadow:0 16px 34px rgba(227,161,93,.22);
+    }
+
+    .summary strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:1.08rem;
+    }
+
+    .summary p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .cards{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      padding:24px;
+      border-radius:var(--radius-lg);
+      border:1px solid var(--line);
+      background:var(--card);
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg, var(--gold), var(--teal));
+    }
+
+    .card h2{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:1.55rem;
+      margin-bottom:12px;
+    }
+
+    .num{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.08);
+      color:var(--gold-soft);
+      font-size:.92rem;
+      font-weight:800;
+      flex:none;
+      font-family:"Manrope", sans-serif;
+    }
+
+    .card p,
+    .card li{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .card ul{
+      margin-top:12px;
+      padding-left:18px;
+    }
+
+    .company-box{
+      margin-top:26px;
+      padding:26px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(145deg, rgba(23,39,60,.95), rgba(16,27,43,.95));
+      box-shadow:var(--shadow);
+    }
+
+    .company-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .company-head h2{
+      font-size:2.4rem;
+      line-height:1;
+    }
+
+    .company-head p{
+      max-width:460px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .company-grid{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .info{
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+    }
+
+    .info span{
+      display:block;
+      color:var(--soft);
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      margin-bottom:8px;
+    }
+
+    .info strong,
+    .info p{
+      line-height:1.65;
+    }
+
+    .contact-row{
+      margin-top:22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .contact-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.05);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+      cursor:pointer;
+      color:var(--text);
+      font:inherit;
+    }
+
+    .contact-btn:hover{
+      transform:translateY(-2px);
+      border-color:rgba(99,212,196,.34);
+      background:rgba(255,255,255,.08);
+    }
+
+    .footer{
+      padding:10px 0 36px;
+    }
+
+    .footer-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:20px 22px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--soft);
+    }
+
+    .footer-links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid,
+      .cards,
+      .company-grid{
+        grid-template-columns:1fr;
+      }
+
+      .topbar-inner,
+      .company-head,
+      .footer-box{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav{
+        width:100%;
+        justify-content:flex-start;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero-card,
+      .company-box{
+        padding:24px;
+      }
+
+      .summary{
+        grid-template-columns:1fr;
+      }
+
+      .nav a,
+      .button,
+      .contact-btn{
+        width:100%;
+      }
+
+      .contact-row{
+        flex-direction:column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{
+        scroll-behavior:auto;
+      }
+
+      .reveal{
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Back to HILTON CAR home">
+        <div class="brand-badge">HC</div>
+        <div class="brand-copy">
+          <strong>HILTON CAR</strong>
+          <span>Data &amp; Privacy</span>
+        </div>
+      </a>
 
-<!-- NAV -->
-<nav>
-<h1>Hilton Car</h1>
-<a href="index.html">Retour au site</a>
-</nav>
+      <nav class="nav" aria-label="Privacy navigation">
+        <a href="#overview">Overview</a>
+        <a href="#policy">Policy</a>
+        <a href="#company">Company</a>
+        <a class="button button-primary" href="index.html">Back to site</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-content">
-<h2>Privacy Policy</h2>
-<p>Votre vie privée est importante pour Hilton Car. Nous nous engageons à protéger vos informations personnelles et à vous informer sur la manière dont nous les utilisons.</p>
-</div>
-</section>
+  <main>
+    <section class="hero container" id="overview">
+      <div class="hero-card reveal">
+        <span class="eyebrow">Effective date &bull; April 11, 2026</span>
 
-<!-- CONTENT -->
-<section>
-<h3>Collecte d’informations</h3>
-<p>Nous collectons uniquement les informations nécessaires lorsque vous utilisez nos services, telles que votre nom, votre email, votre numéro de téléphone et vos informations de réservation.</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Elegant. Clear. Honest. Data &amp; Privacy Policy</h1>
+            <p>
+              This page explains the real behavior of the current HILTON CAR Android application
+              in a more premium, modern, and trustworthy layout.
+            </p>
+          </div>
 
-<h3>Utilisation des données</h3>
-<p>Vos informations sont utilisées pour traiter vos réservations, améliorer nos services et vous contacter en cas de besoin. Nous ne partageons vos données avec aucun tiers non autorisé.</p>
+          <div class="hero-meta">
+            <div class="glass">
+              <span class="label">App behavior</span>
+              <div class="value">No accounts &bull; No tracking &bull; No online booking</div>
+            </div>
+            <div class="glass">
+              <span class="label">Privacy focus</span>
+              <div class="value">Minimal data exposure and user-controlled contact actions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h3>Sécurité</h3>
-<p>Nous appliquons des mesures de sécurité modernes pour protéger vos informations personnelles contre toute utilisation non autorisée, perte ou divulgation.</p>
+    <section class="section container">
+      <div class="summary reveal">
+        <div class="summary-icon">OK</div>
+        <div>
+          <strong>Quick Summary</strong>
+          <p>
+            The current HILTON CAR app does not create accounts, does not store quote drafts,
+            and does not send customer or estimate data to HILTON CAR or third parties.
+          </p>
+        </div>
+      </div>
 
-<h3>Cookies</h3>
-<p>Nous utilisons des cookies pour améliorer votre expérience sur notre site et pour suivre les performances de certaines sections. Vous pouvez gérer vos préférences via votre navigateur.</p>
+      <div class="cards" id="policy">
+        <article class="card reveal">
+          <h2><span class="num">1</span> Data collection</h2>
+          <p>
+            The app does not collect or transmit customer details, quote drafts,
+            or account information from the device.
+          </p>
+          <p>
+            It does not include analytics SDKs, advertising SDKs, account systems,
+            or embedded trackers.
+          </p>
+        </article>
 
-<h3>Vos droits</h3>
-<p>Vous avez le droit de demander l’accès, la correction ou la suppression de vos informations personnelles. Contactez-nous à <a href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a> pour exercer vos droits.</p>
+        <article class="card reveal">
+          <h2><span class="num">2</span> Estimate inputs</h2>
+          <p>
+            The estimate desk uses selected vehicle, dates, age band, pickup point,
+            mileage plan, and optional choices to calculate a price on screen.
+          </p>
+          <p>
+            These inputs are not stored as drafts and are not sent to any server.
+          </p>
+        </article>
 
-<h3>Modifications de la politique</h3>
-<p>Hilton Car peut mettre à jour cette politique de confidentialité de temps en temps. Les changements seront publiés sur cette page avec la date de mise à jour.</p>
-</section>
+        <article class="card reveal">
+          <h2><span class="num">3</span> Storage</h2>
+          <p>
+            The current version does not save customer names, quote drafts,
+            or account records in local app storage.
+          </p>
+          <p>
+            Older local quote data from previous versions is cleared when the app starts.
+          </p>
+        </article>
 
-<!-- FOOTER -->
-<footer>
-<p>© 2026 Hilton Car – Rabat</p>
-<a href="index.html">Retour au site</a>
-</footer>
+        <article class="card reveal">
+          <h2><span class="num">4</span> Network and permissions</h2>
+          <p>
+            The app is designed without a backend service and does not use Internet permission
+            for in-app data exchange.
+          </p>
+          <p>
+            It does not request dangerous Android permissions and does not run background services.
+          </p>
+        </article>
 
-<script>
-// Animation Hero
-window.addEventListener('load',()=>{
-  document.querySelector('.hero-content').style.opacity=1;
-  document.querySelector('.hero-content').style.transform='translateY(0)';
-});
-</script>
+        <article class="card reveal">
+          <h2><span class="num">5</span> Contact actions</h2>
+          <p>
+            The app can open the phone dialer, open the email app, or copy the business address
+            to the clipboard when the user chooses a contact action.
+          </p>
+          <p>
+            These actions are started by the user and do not attach estimate inputs automatically.
+          </p>
+        </article>
 
+        <article class="card reveal">
+          <h2><span class="num">6</span> What the app does</h2>
+          <p>
+            HILTON CAR uses the app to present the fleet, calculate rental estimates on screen,
+            show a rental guide, and offer direct contact options.
+          </p>
+          <p>
+            The app does not process payments and does not submit bookings online.
+          </p>
+        </article>
+      </div>
+
+      <div class="company-box reveal" id="company">
+        <div class="company-head">
+          <h2>Company Information</h2>
+          <p>
+            Legal and contact details remain visible here so the privacy page feels complete,
+            not disconnected from the business itself.
+          </p>
+        </div>
+
+        <div class="company-grid">
+          <div class="info">
+            <span>Business name</span>
+            <strong>HILTON CAR</strong>
+          </div>
+          <div class="info">
+            <span>Activity</span>
+            <p>Car rental without driver</p>
+          </div>
+          <div class="info">
+            <span>DUNS Number</span>
+            <strong>354155782</strong>
+          </div>
+          <div class="info">
+            <span>RC</span>
+            <p>78755 (Tribunal de Rabat)</p>
+          </div>
+          <div class="info">
+            <span>ICE</span>
+            <strong>001435734000068</strong>
+          </div>
+          <div class="info">
+            <span>Legal form</span>
+            <p>Limited Liability Company</p>
+          </div>
+          <div class="info">
+            <span>Capital</span>
+            <p>7 000 000 DHS</p>
+          </div>
+          <div class="info">
+            <span>Registered office</span>
+            <p>REZ DE CHAUSSEE C 2 RESIDENCE BISMILLAH RUE ABDELLAZIZ FECHTALI, RABAT, 10090, MA</p>
+          </div>
+          <div class="info" style="grid-column:1/-1;">
+            <span>Service address</span>
+            <p>Rue Abdelaziz Fechtali Residence Bismillah Rez De Chaussee C2 Agdal - Agdal Riyad (AR), Rabat</p>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <a class="contact-btn" href="tel:0537299829">05-37-29-98-29</a>
+          <a class="contact-btn" href="mailto:hiltoncar@yahoo.com">hiltoncar@yahoo.com</a>
+          <button class="contact-btn" type="button" onclick="copyAddress()">Copy address</button>
+          <a class="contact-btn" href="condition.html">Conditions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-box">
+      <p>Designed as a dedicated legal page for HILTON CAR</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="condition.html">Conditions</a>
+        <a href="mailto:hiltoncar@yahoo.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    function copyAddress() {
+      const text = "Rue Abdelaziz Fechtali Residence Bismillah Rez De Chaussee C2 Agdal - Agdal Riyad (AR), Rabat";
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          alert("Address copied successfully.");
+        })
+        .catch(() => {
+          alert("Could not copy the address.");
+        });
+    }
+  </script>
 </body>
 </html>
